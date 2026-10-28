@@ -1,0 +1,7 @@
+{
+  "name": "RelocateHelper",
+  "description": "Интерактивный гид и планировщик релокации для граждан РФ: фильтры виз и паспортов, чек-листы, жилье, банки, вакансии и ИИ-ассистент.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
