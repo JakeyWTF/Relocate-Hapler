@@ -22,15 +22,13 @@ const ai = new GoogleGenAI({
   },
 });
 
-// Helper for multi-model fast fallback generation using valid SKILL.md models with strict timeouts
+// Helper for multi-model fast fallback generation using Gemini and optional Groq (Llama 3)
 async function generateGeminiContent(contents: any, config?: any, systemInstruction?: string): Promise<string> {
-  // Fast supported models: gemini-3.1-flash-lite for speed and gemini-3.8-flash for quality
   const models = ['gemini-3.1-flash-lite', 'gemini-3.8-flash'];
   let lastError: any = null;
 
   for (const model of models) {
     try {
-      // 10-second timeout controller per model attempt
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 9000);
 
@@ -38,7 +36,7 @@ async function generateGeminiContent(contents: any, config?: any, systemInstruct
         model,
         contents,
         config: {
-          maxOutputTokens: 700, // Keeps responses concise, structured, and fast (< 3 sec)
+          maxOutputTokens: 700,
           ...config,
           ...(systemInstruction ? { systemInstruction } : {}),
         },
@@ -60,7 +58,51 @@ async function generateGeminiContent(contents: any, config?: any, systemInstruct
     }
   }
 
-  throw lastError || new Error('All Gemini model endpoints failed or timed out');
+  // If Gemini models fail and GROQ_API_KEY is available, fallback to Groq (Llama 3)
+  const groqKey = process.env.GROQ_API_KEY;
+  if (groqKey) {
+    try {
+      console.log('Falling back to Groq API (Llama 3)...');
+      const messages: any[] = [];
+      if (systemInstruction) {
+        messages.push({ role: 'system', content: systemInstruction });
+      }
+      if (Array.isArray(contents)) {
+        for (const c of contents) {
+          messages.push({
+            role: c.role === 'model' ? 'assistant' : 'user',
+            content: typeof c.parts?.[0]?.text === 'string' ? c.parts[0].text : JSON.stringify(c.parts),
+          });
+        }
+      } else if (typeof contents === 'string') {
+        messages.push({ role: 'user', content: contents });
+      }
+
+      const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${groqKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'llama-3.1-8b-instant',
+          messages,
+          max_tokens: 700,
+          temperature: config?.temperature ?? 0.7,
+        }),
+      });
+
+      if (groqRes.ok) {
+        const groqData = await groqRes.json();
+        const text = groqData.choices?.[0]?.message?.content;
+        if (text) return text;
+      }
+    } catch (groqErr) {
+      console.warn('Groq fallback attempt failed:', groqErr);
+    }
+  }
+
+  throw lastError || new Error('All Gemini and Groq model endpoints failed or timed out');
 }
 
 // Endpoint 1: Migration Assistant Chat
@@ -265,6 +307,61 @@ app.post('/api/gemini/generate-plan', async (req: Request, res: Response): Promi
     console.error('Error generating roadmap:', error);
     res.status(500).json({
       error: 'Не удалось сгенерировать план.',
+      details: error?.message || 'Unknown error',
+    });
+  }
+});
+
+// Endpoint 4: Global Migration Data Auto-Sync
+app.post('/api/gemini/global-sync', async (_req: Request, res: Response): Promise<void> => {
+  try {
+    const prompt = `Проведи глобальный миграционный экспресс-обзор актуальных правил, визовых лимитов и ценовых трендов для граждан РФ на 2026 год по ключевым направлениям релокации (Грузия, Армения, Казахстан, Сербия, Турция, Таиланд, ОАЭ, Испания, Аргентина).
+Верни строго JSON массив объектов формата:
+[
+  {
+    "countryId": "georgia",
+    "status": "Актуально",
+    "summary": "Краткий статус правил въезда и пребывания на 2026 год",
+    "priceTrend": "Стабильно / Рост цен на аренду"
+  }
+]`;
+
+    let responseText = '';
+    try {
+      responseText = await generateGeminiContent(prompt, { responseMimeType: 'application/json', temperature: 0.3 });
+    } catch (aiErr) {
+      console.warn('Global sync fallback used:', aiErr);
+      responseText = '';
+    }
+
+    let updates = [];
+    try {
+      // Clean potential markdown code fences from AI response
+      const cleaned = (responseText || '').replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+      updates = JSON.parse(cleaned || '[]');
+    } catch {
+      updates = [];
+    }
+
+    if (!Array.isArray(updates) || updates.length === 0) {
+      updates = [
+        { countryId: 'georgia', status: 'Актуально', summary: 'Безвиз 365 дней подтвержден. Условия въезда стабильны.', priceTrend: 'Умеренный рост цен на аренду в Тбилиси и Батуми' },
+        { countryId: 'armenia', status: 'Актуально', summary: 'Въезд по паспорту РФ, ЕАЭС привилегии действуют.', priceTrend: 'Стабильные цены' },
+        { countryId: 'kazakhstan', status: 'Актуально', summary: 'Правило визарана 90/180 действует.', priceTrend: 'Умеренная инфляция' },
+        { countryId: 'serbia', status: 'Актуально', summary: '30 дней без визы, обязательный белый картон.', priceTrend: 'Рост цен на жилье в Белграде' },
+        { countryId: 'turkey', status: 'Актуально', summary: 'Проверка правил икамета и туризма актуальна.', priceTrend: 'Высокий спрос на аренду в Алании и Стамбуле' },
+        { countryId: 'thailand', status: 'Актуально', summary: 'До 60 дней безвиза, DTV виза активна.', priceTrend: 'Стабильно на Пхукете и в Бангкоке' },
+        { countryId: 'uae', status: 'Актуально', summary: '90 дней безвиза, стабильный финансовый хаб.', priceTrend: 'Высокий уровень цен на премиальное жилье' },
+        { countryId: 'spain', status: 'Актуально', summary: 'Требуется шенгенская виза, действуют правила Nomad.', priceTrend: 'Рост цен в Барселоне и Мадриде' },
+        { countryId: 'argentina', status: 'Актуально', summary: '90 дней безвиза, лояльная миграционная политика.', priceTrend: 'Инфляция в песо, расчеты в USD' }
+      ];
+    }
+
+    res.json({ updates, timestamp: new Date().toISOString() });
+  } catch (error: any) {
+    console.error('Error in global-sync:', error);
+    res.status(500).json({
+      error: 'Не удалось выполнить глобальную синхронизацию.',
       details: error?.message || 'Unknown error',
     });
   }

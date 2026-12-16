@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Moon, Sun, Sparkles, Scale, Heart, MapPin, Car } from 'lucide-react';
+import { Compass, Moon, Sun, Sparkles, Scale, Heart, MapPin, Car, RefreshCw } from 'lucide-react';
 
 interface NavbarProps {
   darkMode: boolean;
@@ -12,6 +12,7 @@ interface NavbarProps {
   onOpenPlanner: () => void;
   onOpenDriveGuide: () => void;
   onOpenVisaRunMap: () => void;
+  onOpenSyncModal: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -25,6 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenPlanner,
   onOpenDriveGuide,
   onOpenVisaRunMap,
+  onOpenSyncModal,
 }) => {
   return (
     <header className="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
@@ -135,6 +137,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Sparkles className="w-4 h-4" />
             <span>ИИ-Ассистент</span>
+          </button>
+
+          {/* AI Auto-Sync Button */}
+          <button
+            onClick={onOpenSyncModal}
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl text-blue-700 dark:text-blue-300 bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 border border-blue-200 dark:border-blue-800 transition cursor-pointer whitespace-nowrap shadow-2xs"
+            title="Авто-обновление данных с ИИ"
+          >
+            <RefreshCw className="w-3.5 h-3.5 text-blue-600 animate-spin-slow" />
+            <span>Обновить с ИИ</span>
           </button>
         </div>
       </div>
