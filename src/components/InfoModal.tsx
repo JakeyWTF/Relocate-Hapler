@@ -13,18 +13,15 @@ export const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose }) => {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs overflow-y-auto">
       <div className="relative w-full max-w-xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="p-6 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-br from-blue-700 via-indigo-800 to-slate-900 text-white flex items-start justify-between relative overflow-hidden">
+        <div className="p-6 border-b border-slate-100 dark:border-slate-800 bg-blue-600 text-white flex items-start justify-between relative overflow-hidden">
           <div className="relative z-10 space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-blue-200">
-              <Sparkles className="w-3.5 h-3.5 text-blue-300" />
-              <span>Актуально для граждан РФ на 2026 год • Поддержка Gemini AI</span>
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/10 backdrop-blur-md text-[11px] font-semibold text-blue-100">
+              <Sparkles className="w-3.5 h-3.5 text-blue-200" />
+              <span>Актуально для граждан РФ на 2026 год</span>
             </div>
 
-            <h3 className="text-xl sm:text-2xl font-black tracking-tight leading-tight">
-              Спланируйте релокацию{' '}
-              <span className="bg-gradient-to-r from-blue-200 via-sky-300 to-indigo-200 bg-clip-text text-transparent">
-                без стресса и сюрпризов
-              </span>
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight leading-tight">
+              Спланируйте релокацию без стресса и сюрпризов
             </h3>
 
             <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed font-normal">

@@ -40,15 +40,15 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
 
   const tagChips = [
     { id: 'all', label: 'Все теги' },
-    { id: 'thai-medicine', label: '"Тайская медицина" (Декриминализована)' },
-    { id: 'developed', label: '🏛️ Развитые страны' },
-    { id: 'eaeu', label: '🛡️ ЕАЭС (пенсии, без патента)' },
-    { id: 'rf-passport', label: '🇷🇺 Без загранпаспорта' },
-    { id: 'digital-nomad', label: '💻 Digital Nomad виза' },
-    { id: 'direct-flights', label: '✈️ Прямые рейсы из РФ' },
-    { id: 'low-tax', label: '📉 Низкие налоги (1-5%)' },
-    { id: 'easy-residence', label: '🛡️ Легкий ВНЖ' },
-    { id: 'cheap-living', label: '💰 Бюджетная жизнь' },
+    { id: 'thai-medicine', label: '"Тайская медицина" (Legal)' },
+    { id: 'developed', label: 'Развитые страны' },
+    { id: 'eaeu', label: 'ЕАЭС (без патента)' },
+    { id: 'rf-passport', label: 'Без загранпаспорта' },
+    { id: 'digital-nomad', label: 'Digital Nomad виза' },
+    { id: 'direct-flights', label: 'Прямые рейсы из РФ' },
+    { id: 'low-tax', label: 'Низкие налоги (1-5%)' },
+    { id: 'easy-residence', label: 'Простой ВНЖ' },
+    { id: 'cheap-living', label: 'Доступная аренда' },
   ];
 
   const regionOptions: { value: Region; label: string }[] = [
@@ -62,10 +62,10 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
 
   const sortOptions: { value: SortOption; label: string }[] = [
     { value: 'popular', label: 'По популярности' },
-    { value: 'min-budget-asc', label: 'Сначала минимальный бюджет (эконом)' },
+    { value: 'min-budget-asc', label: 'Сначала минимальный бюджет' },
     { value: 'flight-asc', label: 'Сначала дешевые билеты (₽)' },
     { value: 'rent-asc', label: 'Сначала доступная аренда ($)' },
-    { value: 'stay-desc', label: 'По сроку безвиза (дней)' },
+    { value: 'stay-desc', label: 'По сроку безвиза' },
     { value: 'name-asc', label: 'По названию (А-Я)' },
   ];
 
@@ -77,7 +77,7 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
     (filters.selectedTag && filters.selectedTag !== 'all');
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 dark:border-slate-800 transition">
+    <div className="bg-[#F6F8FC] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-[#E2E8F0] dark:border-slate-800 transition">
       {/* Top Search & Primary Filters Row */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
         {/* Search Input */}
@@ -85,10 +85,10 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
-            placeholder="Поиск по стране, городу или ключевым словам..."
+            placeholder="Поиск по стране, городу или тегу..."
             value={filters.searchQuery}
             onChange={(e) => setFilters((prev) => ({ ...prev, searchQuery: e.target.value }))}
-            className="w-full pl-10 pr-9 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            className="w-full pl-10 pr-9 py-2 text-sm rounded-xl border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
           />
           {filters.searchQuery && (
             <button
@@ -106,7 +106,7 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
           <select
             value={filters.entryType}
             onChange={(e) => setFilters((prev) => ({ ...prev, entryType: e.target.value as any }))}
-            className="w-full py-2 px-3 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 transition cursor-pointer"
+            className="w-full py-2 px-3 text-sm rounded-xl border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600 transition cursor-pointer"
           >
             {entryTypeOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -121,7 +121,7 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
           <select
             value={filters.passportRequirement}
             onChange={(e) => setFilters((prev) => ({ ...prev, passportRequirement: e.target.value as any }))}
-            className="flex-1 py-2 px-3 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 transition cursor-pointer"
+            className="flex-1 py-2 px-3 text-sm rounded-xl border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600 transition cursor-pointer"
           >
             {passportOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -132,10 +132,10 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
 
           <button
             onClick={() => setShowAdvanced((prev) => !prev)}
-            className={`p-2 rounded-xl border transition ${
+            className={`p-2 rounded-xl border transition cursor-pointer ${
               showAdvanced || filters.region !== 'all'
                 ? 'bg-blue-50 border-blue-200 text-blue-600 dark:bg-blue-900/30 dark:border-blue-700 dark:text-blue-400'
-                : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                : 'border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-300'
             }`}
             title="Дополнительные фильтры"
           >
@@ -146,7 +146,7 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
 
       {/* Advanced Drawer: Region & Sorting */}
       {showAdvanced && (
-        <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-3 transition">
+        <div className="mt-3 pt-3 border-t border-[#E2E8F0] dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3 transition">
           <div>
             <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
               Регион мира
@@ -154,7 +154,7 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
             <select
               value={filters.region}
               onChange={(e) => setFilters((prev) => ({ ...prev, region: e.target.value as any }))}
-              className="w-full py-1.5 px-3 text-xs sm:text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+              className="w-full py-1.5 px-3 text-xs sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
             >
               {regionOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -171,7 +171,7 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="w-full py-1.5 px-3 text-xs sm:text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+              className="w-full py-1.5 px-3 text-xs sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
             >
               {sortOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -183,7 +183,7 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
         </div>
       )}
 
-      {/* Quick Tag Pills */}
+      {/* Quick Tag Badges */}
       <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
         {tagChips.map((chip) => {
           const isSelected =
@@ -198,10 +198,10 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
                   selectedTag: chip.id === 'all' ? 'all' : chip.id,
                 }))
               }
-              className={`whitespace-nowrap px-3 py-1 rounded-full font-medium transition cursor-pointer ${
+              className={`whitespace-nowrap px-3 py-1 rounded-lg font-medium transition cursor-pointer ${
                 isSelected
-                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/20'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-[#1E3A8A] dark:text-blue-200 hover:bg-blue-50/60'
               }`}
             >
               {chip.label}
@@ -211,7 +211,7 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
       </div>
 
       {/* Results Count & Reset row */}
-      <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+      <div className="mt-3 pt-2.5 border-t border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
         <div>
           Найдено стран:{' '}
           <span className="font-semibold text-slate-800 dark:text-slate-200">

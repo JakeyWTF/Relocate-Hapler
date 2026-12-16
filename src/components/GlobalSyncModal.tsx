@@ -61,16 +61,16 @@ export const GlobalSyncModal: React.FC<GlobalSyncModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs overflow-y-auto">
       <div className="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white flex items-center justify-between">
+        <div className="p-5 border-b border-slate-100 dark:border-slate-800 bg-blue-600 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-3 bg-white/10 rounded-2xl backdrop-blur-md">
-              <RefreshCw className={`w-6 h-6 text-blue-300 ${isSyncing ? 'animate-spin' : ''}`} />
+            <div className="p-2.5 bg-white/10 rounded-xl backdrop-blur-md">
+              <RefreshCw className={`w-5 h-5 text-white ${isSyncing ? 'animate-spin' : ''}`} />
             </div>
             <div>
-              <h3 className="font-extrabold text-lg sm:text-xl">
-                🌐 Авто-синхронизация данных с ИИ
+              <h3 className="font-bold text-lg sm:text-xl">
+                Авто-синхронизация данных с ИИ
               </h3>
-              <p className="text-xs text-blue-200 mt-0.5">
+              <p className="text-xs text-blue-100 mt-0.5">
                 Проверка актуальности цен, визовых лимитов и правил для граждан РФ на 2026 год
               </p>
             </div>
@@ -78,7 +78,7 @@ export const GlobalSyncModal: React.FC<GlobalSyncModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition cursor-pointer"
+            className="p-2 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -88,7 +88,7 @@ export const GlobalSyncModal: React.FC<GlobalSyncModalProps> = ({
         <div className="p-5 overflow-y-auto flex-1 space-y-4 text-slate-800 dark:text-slate-200">
           {!syncResults && !isSyncing && (
             <div className="py-8 text-center space-y-4">
-              <Globe className="w-12 h-12 text-blue-500 mx-auto animate-pulse" />
+              <Globe className="w-12 h-12 text-blue-600 mx-auto" />
               <div className="max-w-md mx-auto space-y-1">
                 <h4 className="font-bold text-base text-slate-900 dark:text-white">
                   Запустить сканирование миграционных баз данных?
@@ -99,7 +99,7 @@ export const GlobalSyncModal: React.FC<GlobalSyncModalProps> = ({
               </div>
               <button
                 onClick={handleRunSync}
-                className="px-6 py-3 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition cursor-pointer inline-flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-xs transition active:scale-95 cursor-pointer inline-flex items-center gap-2"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Запустить обновление ИИ</span>

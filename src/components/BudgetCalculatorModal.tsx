@@ -276,7 +276,7 @@ export const BudgetCalculatorModal: React.FC<BudgetCalculatorModalProps> = ({
           </div>
 
           {/* Grand Total Summary Card */}
-          <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white shadow-xl relative overflow-hidden">
+          <div className="p-5 rounded-2xl bg-blue-600 text-white shadow-md relative overflow-hidden">
             <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-blue-100">

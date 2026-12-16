@@ -1,14 +1,23 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    --bg-primary: #f8fafc;
+    --bg-primary: #ffffff;
+    --bg-surface: #f6f8fc;
+    --border-color: #e2e8f0;
     --text-primary: #0f172a;
+    --text-muted: #475569;
+    --color-accent: #2563eb;
   }
 
   .dark {
     --bg-primary: #090d16;
-    --text-primary: #f1f5f9;
+    --bg-surface: #0f172a;
+    --border-color: #1e293b;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --color-accent: #3b82f6;
   }
 
   body {

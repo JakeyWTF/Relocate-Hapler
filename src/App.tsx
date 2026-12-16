@@ -29,11 +29,11 @@ import { GlobalSyncModal } from './components/GlobalSyncModal';
 import { InfoModal } from './components/InfoModal';
 
 export default function App() {
-  // Theme state with local storage
+  // Theme state with local storage (defaults to clean light theme)
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     const saved = localStorage.getItem('relocate_theme');
     if (saved) return saved === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return false;
   });
 
   useEffect(() => {
@@ -211,7 +211,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col transition-colors duration-300">
+    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col transition-colors">
       {/* Sticky Navigation */}
       <Navbar
         darkMode={darkMode}
@@ -233,23 +233,23 @@ export default function App() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setActiveTab('all')}
-              className={`px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition cursor-pointer ${
+              className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer ${
                 activeTab === 'all'
-                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/20'
-                  : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'bg-[#F6F8FC] dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
               }`}
             >
               Все страны ({COUNTRIES_DATA.length})
             </button>
             <button
               onClick={() => setActiveTab('favorites')}
-              className={`flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition cursor-pointer ${
+              className={`flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer ${
                 activeTab === 'favorites'
-                  ? 'bg-rose-600 text-white shadow-sm shadow-rose-500/20'
-                  : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-rose-500'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'bg-[#F6F8FC] dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
               }`}
             >
-              <Heart className={`w-4 h-4 ${favorites.length > 0 ? 'fill-rose-500 text-rose-500' : ''}`} />
+              <Heart className={`w-4 h-4 ${favorites.length > 0 ? (activeTab === 'favorites' ? 'fill-white text-white' : 'fill-blue-600 text-blue-600') : 'text-slate-400'}`} />
               <span>Избранное ({favorites.length})</span>
             </button>
           </div>
@@ -347,10 +347,10 @@ export default function App() {
       <div className="fixed bottom-6 right-6 z-30">
         <button
           onClick={() => handleOpenAiChat()}
-          className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs sm:text-sm shadow-xl shadow-blue-600/30 active:scale-95 transition cursor-pointer"
+          className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-blue-500/25 active:scale-95 transition cursor-pointer"
           title="Открыть ИИ-консультант по релокации"
         >
-          <Sparkles className="w-5 h-5 animate-pulse" />
+          <Sparkles className="w-4 h-4" />
           <span className="hidden sm:inline">Спросить ИИ о переезде</span>
           <span className="sm:hidden">ИИ-Гид</span>
         </button>

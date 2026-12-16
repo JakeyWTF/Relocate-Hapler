@@ -29,11 +29,11 @@ export const EaeuDetailModal: React.FC<EaeuDetailModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs overflow-y-auto">
       <div className="relative w-full max-w-4xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[92vh] transition-all">
         {/* Header */}
-        <div className="p-4 sm:p-6 pb-4 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 text-white flex-shrink-0">
+        <div className="p-4 sm:p-6 pb-4 border-b border-slate-100 dark:border-slate-800 bg-blue-600 text-white flex-shrink-0">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="p-3 bg-white/10 rounded-2xl backdrop-blur-md border border-white/20">
-                <Award className="w-6 h-6 text-indigo-300 animate-pulse" />
+              <div className="p-2.5 bg-white/10 rounded-xl backdrop-blur-md">
+                <Award className="w-6 h-6 text-white" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
