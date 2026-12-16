@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { X, Send, Sparkles, Trash2, Bot, User, Globe, AlertCircle } from 'lucide-react';
 import { Country } from '../types/country';
+import { fetchAiChatReply } from '../services/aiService';
 
 interface Message {
   id: string;
@@ -97,56 +98,29 @@ export const AiChatDrawer: React.FC<AiChatDrawerProps> = ({
     setInput('');
     setIsLoading(true);
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 12000); // Strict 12-second client timeout
-
     try {
-      const response = await fetch('/api/gemini/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({
-          message: text,
-          country: selectedCountry,
-          history: messages.slice(-6).map((m) => ({ role: m.role, text: m.text })),
-        }),
+      const reply = await fetchAiChatReply({
+        message: text,
+        country: selectedCountry,
+        history: messages.slice(-6).map((m) => ({ role: m.role, text: m.text })),
       });
 
-      clearTimeout(timeoutId);
-
-      if (!response.ok) {
-        throw new Error('Ошибка связи с сервером');
-      }
-
-      const data = await response.json();
       const assistantMsg: Message = {
         id: `msg-${Date.now() + 1}`,
         role: 'assistant',
-        text: data.reply || 'Ответ подготовлен.',
+        text: reply || 'Ответ подготовлен.',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
 
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err: any) {
-      clearTimeout(timeoutId);
-      console.error('Fetch chat error or timeout:', err);
-
-      const isTimeout = err.name === 'AbortError' || err?.message?.includes('aborted');
-      const fallbackText = isTimeout
-        ? `⚡ **Быстрый экспресс-ответ**${selectedCountry ? ` по **${selectedCountry.name}**` : ''}:\n\n` +
-          `1. **Паспорт и въезд:** ${selectedCountry ? selectedCountry.passportLabel : 'Для большинства стран подходит биометрический 10-летний загранпаспорт РФ'}.\n` +
-          `2. **Срок безвиза:** ${selectedCountry ? selectedCountry.stayDaysWithoutVisa : 'Смотрите ограничения в карточке конкретной страны (от 30 до 365 дней)'}.\n` +
-          `3. **Документы заранее:** Справка о несудимости с апостилем, нотариальные переводы и международная страховка.\n` +
-          `4. **Финансы:** Запас наличных долларов/евро нового образца и мультивалютные карты за рубежом.`
-        : 'Не удалось получить ответ от ИИ. Попробуйте отправить запрос еще раз.';
-
+      console.error('Chat error:', err);
       const assistantMsg: Message = {
         id: `msg-${Date.now() + 1}`,
         role: 'assistant',
-        text: fallbackText,
+        text: 'Не удалось получить ответ от ИИ. Попробуйте еще раз или выберите тему из быстрых подсказок внизу.',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
-
       setMessages((prev) => [...prev, assistantMsg]);
     } finally {
       setIsLoading(false);
